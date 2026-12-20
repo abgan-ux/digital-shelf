@@ -1,0 +1,43 @@
+/* =========================================================================
+ * DESIGN TOKENS (PALET, TIPOGRAFI & SPACING)
+ * -------------------------------------------------------------------------
+ * Ubah tampilan keseluruhan majalah digital cukup dari variabel CSS ini.
+ * ========================================================================= */
+
+:root {
+  /* Palet Kertas & Tinta Hangat */
+  --paper: #f5efe4;
+  --paper-soft: #faf6ee;
+  --paper-deep: #eae1d0;
+  --ink: #1e1b18;
+  --ink-soft: #4e463d;
+  --ink-muted: #72685c;
+
+  /* Aksen Medium */
+  --film: #b5442a;       /* Terracotta hangat untuk Film */
+  --film-soft: #f2dfd8;
+  --music: #14365d;      /* Midnight Blue editorial untuk Musik */
+  --music-soft: #dae2ec;
+  --gold: #c9973e;
+
+  /* Garis & Bayangan */
+  --rule: #d5c9b6;
+  --rule-strong: #1e1b18;
+  --shadow-sm: 0 4px 12px rgba(30, 27, 24, 0.08);
+  --shadow-md: 0 12px 28px rgba(30, 27, 24, 0.14);
+  --shadow-lg: 0 24px 60px rgba(30, 27, 24, 0.24);
+
+  /* Keluarga Font */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Dimensi Layout */
+  --container-max: 1220px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --grain-opacity: 0.032;
+
+  /* Animasi */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

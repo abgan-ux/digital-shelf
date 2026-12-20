@@ -1,0 +1,273 @@
+/* Header Masthead ala Majalah Cetak */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(245, 239, 228, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0 0.75rem;
+}
+
+.masthead-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.masthead-meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--film);
+}
+
+.masthead-brand {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.masthead-brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.masthead-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 0.3rem;
+}
+
+.masthead-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-top: 1px solid var(--rule);
+  padding: 0.15rem 0;
+}
+
+.nav-tab {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.is-active {
+  color: var(--ink);
+}
+
+.nav-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--film);
+}
+
+.nav-tab .label-short {
+  display: none;
+}
+
+/* Editorial Spotlight Hero */
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 2.8rem 0 2.5rem;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 2.2rem;
+}
+
+.spotlight-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.05rem;
+}
+
+.spotlight-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin: 0 0 0.65rem;
+}
+
+.spotlight-creator {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.25rem;
+}
+
+.spotlight-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+  padding-left: 1.15rem;
+  border-left: 3px solid var(--film);
+  max-width: 52ch;
+}
+
+.spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.65rem;
+}
+
+.spotlight-stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule);
+}
+
+.spotlight-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.spotlight-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.spotlight-cover-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.spotlight-cover-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: min(100%, 310px);
+  text-align: left;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.spotlight-cover-btn:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+}
+
+/* Header Seksi untuk Top 5 & Recap */
+.section-head {
+  padding: 2.4rem 0 1.5rem;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0.35rem 0 0;
+}
+
+.section-head p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .spotlight {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2rem;
+  }
+
+  .spotlight-cover-wrap {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .spotlight-cover-btn {
+    width: min(100%, 240px);
+  }
+}
+
+@media (max-width: 680px) {
+  .masthead-meta {
+    display: none;
+  }
+
+  .masthead-brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .nav-tab {
+    padding: 0.62rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-tab .label-full {
+    display: none;
+  }
+
+  .nav-tab .label-short {
+    display: inline;
+  }
+}

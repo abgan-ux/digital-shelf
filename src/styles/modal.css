@@ -1,0 +1,307 @@
+/* Backdrop Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(24, 20, 16, 0.64);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reading Spread (Detail Film / Album) */
+.modal-spread {
+  position: relative;
+  width: min(100%, 920px);
+  max-height: min(92vh, 760px);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.15fr);
+  animation: spreadUp 0.28s var(--ease-editorial);
+}
+
+@keyframes spreadUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-spread-visual {
+  background: var(--paper-deep);
+  padding: 2.4rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  border-right: 1px solid var(--rule);
+}
+
+.modal-cover-box {
+  position: relative;
+  width: min(100%, 275px);
+}
+
+/* Piringan vinyl berputar halus di halaman detail musik */
+.vinyl-disc.is-spinning {
+  transform: translateX(30%);
+  animation: vinylSpin 14s linear infinite;
+}
+
+@keyframes vinylSpin {
+  from { transform: translateX(30%) rotate(0deg); }
+  to { transform: translateX(30%) rotate(360deg); }
+}
+
+.modal-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.modal-spread-body {
+  padding: 2.2rem 2.3rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0 0 0.45rem;
+}
+
+.modal-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.35rem;
+}
+
+.modal-rating-box {
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.4rem;
+}
+
+.modal-rating-box span.eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.modal-pullquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--film);
+}
+
+.modal-pullquote.is-music {
+  border-left-color: var(--music);
+}
+
+.modal-review {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  margin: 0 0 1.6rem;
+}
+
+.modal-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.4rem;
+}
+
+.modal-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+.modal-facts dd {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.modal-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Form Modal Tambah / Edit Item */
+.modal-form {
+  width: min(100%, 660px);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  animation: spreadUp 0.24s var(--ease-editorial);
+}
+
+.modal-form h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.8rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border: 1px solid var(--rule);
+  background: var(--paper-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--ink);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.color-chip-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.color-chip-input input[type='color'] {
+  width: 34px;
+  height: 28px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 780px) {
+  .modal-spread {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+  }
+
+  .modal-spread-visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 1.8rem 1.4rem;
+  }
+
+  .modal-cover-box {
+    width: 185px;
+  }
+
+  .modal-spread-body {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .modal-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
